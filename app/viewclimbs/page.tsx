@@ -29,7 +29,7 @@ export default function ViewClimbsPage(){
             else {
                 console.log('Returned climbs:', climbs);
                 console.log('Number of climbs:', climbs?.length);
-                setClimbs(climbs ?? []);
+                setClimbs(climbs ?? []); //set state to retrieved array. If null, set to empty array.
                 console.log("Climbs fetched");
             }
         }
@@ -60,10 +60,23 @@ export default function ViewClimbsPage(){
 
     let doubleFilteredClimbs: Climb[] = [];
     for (let i = 0; i < sentFilteredClimbs.length; i++) {
-        if (sentFilteredClimbs[i].grade.toString().toLowerCase().includes(search.toLowerCase()) ||
-            sentFilteredClimbs[i].color.toLowerCase().includes(search.toLowerCase()) ||
-            sentFilteredClimbs[i].style.toLowerCase().includes(search.toLowerCase())) {
-            doubleFilteredClimbs.push(sentFilteredClimbs[i]);
+        if (sentFilteredClimbs[i].location == null) {
+            if (sentFilteredClimbs[i].grade.toString().toLowerCase().includes(search.toLowerCase()) ||
+                sentFilteredClimbs[i].color.toLowerCase().includes(search.toLowerCase()) ||
+                sentFilteredClimbs[i].style.toLowerCase().includes(search.toLowerCase())
+            ) {
+                doubleFilteredClimbs.push(sentFilteredClimbs[i]);
+            }
+        }
+
+        else {
+            if (sentFilteredClimbs[i].grade.toString().toLowerCase().includes(search.toLowerCase()) ||
+                sentFilteredClimbs[i].color.toLowerCase().includes(search.toLowerCase()) ||
+                sentFilteredClimbs[i].style.toLowerCase().includes(search.toLowerCase()) ||
+                sentFilteredClimbs[i].location.toLowerCase().includes(search.toLowerCase())
+            ) {
+                doubleFilteredClimbs.push(sentFilteredClimbs[i]);
+            }
         }
 
     }
@@ -102,6 +115,7 @@ export default function ViewClimbsPage(){
                                 <th>Sent</th>
                                 <th>Style</th>
                                 <th>Intensity</th>
+                                <th>Location</th>
                             </tr>
                         </thead>
                         <tbody className={'text-center'}>
@@ -157,6 +171,7 @@ function showClimbs(climb: Climb, selID: number | null, setSelID: (id: number) =
             <td>{climb.sent ? "Yes" : "No"}</td>
             <td>{climb.style}</td>
             <td>{climb.intensity}</td>
+            <td>{climb.location}</td>
         </tr>
     );
 }

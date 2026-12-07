@@ -20,11 +20,13 @@ export default function AddClimb(){
         const style = String(data.get("style"));
         const intensity = Number(data.get("intensity"));
         const sent = data.get("sent") === "on"; //Checkbox value can be on or null
+        const location = String(data.get("location"));
 
         const supabase = createClient();
 
         const {error} = await supabase.from('Climbs')
-            .insert({grade: grade, color: color, attempts: attempts, style: style, intensity: intensity, sent: sent})
+            .insert({grade: grade, color: color, attempts: attempts, style: style, intensity: intensity, sent: sent,
+            location: location})
         if (error) {alert("Error saving climb. Please try again."); return;}
 
         router.push('/viewclimbs');
@@ -100,6 +102,13 @@ export default function AddClimb(){
                                 <input id={'intensity'} name={'intensity'} type={'number'} min={0} max={10}
                                        placeholder={'number'} className={'block w-24 text-zinc-800' +
                                     ' rounded-md bg-white border border-gray-300 placeholder:text-zinc-400 px-2'}/>
+                            </div>
+                        </div>
+                        <div className={'flex flex-row gap-5 justify-center w-1/2 py-1'}>
+                            <h1 className={'text-black w-1/8'}>Location</h1>
+                            <div className={'px-5'}>
+                                <input id={'location'} name={'location'} placeholder={'text'} className={'block w-24 text-zinc-800 ' +
+                                'rounded-md bg-white border border-gray-300 placeholder:text-zinc-400 px-2'} />
                             </div>
                         </div>
                         <div className={'flex flex-row gap-5 justify-center w-1/2 py-1'}>
